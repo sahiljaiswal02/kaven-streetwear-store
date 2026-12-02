@@ -1,26 +1,188 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Palette Tokens */
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #121211;
+  --color-surface: #141413;
+  --color-surface-elevated: #1c1c1a;
+  --color-bone: #ede8dc;
+  --color-bone-muted: #c8c2b6;
+  --color-concrete: #8a8a85;
+  --color-accent: #d4ff00;
+  --color-accent-ink: #0a0a0a;
+  --color-border: rgba(237, 232, 220, 0.14);
+  --color-border-strong: rgba(237, 232, 220, 0.34);
+
+  /* Type Scale Tokens */
+  --text-display: clamp(4rem, 11vw, 13.5rem);
+  --text-hero: clamp(2.75rem, 6.8vw, 6.75rem);
+  --text-h2: clamp(2rem, 4.2vw, 4rem);
+  --text-h3: clamp(1.25rem, 2.2vw, 1.85rem);
+  --text-body: 0.9375rem;
+  --text-mono: 0.75rem;
+
+  /* Spacing & Radii Tokens */
+  --radius-sharp: 2px;
+  --radius-card: 4px;
+  --radius-pill: 9999px;
+
+  /* Motion Tokens */
+  --duration-fast: 180ms;
+  --duration-shutter: 500ms;
+  --duration-camera: 850ms;
+  --ease-weighted: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Shadow Tokens */
+  --shadow-brutal: 0 24px 60px rgba(0, 0, 0, 0.65);
+  --shadow-glow-accent: 0 0 28px rgba(212, 255, 0, 0.25);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-ink);
+  --color-foreground: var(--color-bone);
+  --color-ink: var(--color-ink);
+  --color-bone: var(--color-bone);
+  --color-concrete: var(--color-concrete);
+  --color-accent: var(--color-accent);
+  --color-surface: var(--color-surface);
+
+  --font-display: var(--font-anton), Impact, "Arial Black", sans-serif;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--color-ink);
+  color: var(--color-bone);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-mono-tag {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Unified Editorial Image Grade: warm contrast + subtle desaturation */
+.grade-shop-photo {
+  filter: saturate(0.76) contrast(1.08) brightness(0.95) sepia(0.08);
+  transition: filter var(--duration-shutter) var(--ease-weighted),
+    transform var(--duration-camera) var(--ease-weighted);
+}
+
+.group:hover .grade-shop-photo,
+.grade-shop-photo-hover:hover {
+  filter: saturate(0.95) contrast(1.12) brightness(1) sepia(0.02);
+}
+
+/* Outlined Brutalist Display Type */
+.text-stroke-bone {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-bone);
+}
+
+.text-stroke-accent {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-accent);
+}
+
+/* Film Grain + Halftone Texture Overlay */
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: radial-gradient(rgba(237, 232, 220, 0.45) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+  mix-blend-mode: overlay;
+}
+
+/* Tape / Stencil Accent Detail */
+.tape-strip {
+  background: rgba(237, 232, 220, 0.12);
+  border: 1px dashed rgba(237, 232, 220, 0.25);
+  backdrop-filter: blur(4px);
+}
+
+/* Marquee Keyframes */
+@keyframes kaven-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: kaven-marquee 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Flicker for Neon OPEN Sign */
+@keyframes neon-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(212, 255, 0, 0.7), 0 0 28px rgba(212, 255, 0, 0.35);
+  }
+  20%, 24%, 55% {
+    opacity: 0.42;
+    text-shadow: none;
+  }
+}
+
+.animate-neon-flicker {
+  animation: neon-flicker 5.5s infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(237, 232, 220, 0.22);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-neon-flicker {
+    animation: none !important;
+  }
 }
